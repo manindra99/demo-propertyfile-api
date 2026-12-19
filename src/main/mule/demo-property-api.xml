@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="674889f8-800e-4043-a22b-0259b347d4a6" >
+		<http:listener-connection host="${http.host}" port="${http.port}" />
+	</http:listener-config>
+	<configuration-properties doc:name="Configuration properties" doc:id="8bacee16-b2ec-4b6c-83a7-df8a2f24743b" file="prop-${env}.yaml" />
+	<flow name="demo-property-apiFlow" doc:id="4ee167e3-75ae-44b0-b9b9-cc7d44b64479" >
+		<http:listener doc:name="Listener" doc:id="591f8360-b8aa-4eff-8931-607a4d02e771" config-ref="HTTP_Listener_config" path="/${http.path}"/>
+		<ee:transform doc:name="Transform Message" doc:id="9d0e70f6-d5f4-4911-b703-69c82589187b" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"Message" : "This is Property file",
+	"Environment" : p('logger.testlog')
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
